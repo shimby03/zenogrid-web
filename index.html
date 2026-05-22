@@ -32,6 +32,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -40,6 +41,7 @@
       font-family: 'Noto Sans KR', sans-serif;
       font-weight: 300;
       overflow-x: hidden;
+      max-width: 100vw;
     }
 
     /* ── SCROLLBAR ── */
@@ -367,7 +369,9 @@
       .values { padding: 0 24px 80px; }
       .values-grid { grid-template-columns: 1fr; }
 
-      footer { flex-direction: column; gap: 16px; padding: 36px 24px; }
+      footer { flex-direction: column; gap: 16px; padding: 36px 24px; width: 100%; }
+      footer img { max-width: 140px; }
+      footer p, footer a { font-size: clamp(12px, 3vw, 16px) !important; }
     }
   </style>
 </head>
@@ -448,7 +452,7 @@
       </div>
       <div>
         <p style="font-size:13px; color:rgba(255,255,255,0.3); letter-spacing:1px; margin-bottom:-4px;">대표 이메일</p>
-        <a href="mailto:zenomaster@zenogrid.co.kr" style="font-size:22px; color:var(--gold); text-decoration:none; letter-spacing:0.5px;">zenomaster@zenogrid.co.kr</a>
+        <a href="mailto:zenomaster@zenogrid.co.kr" style="font-size:clamp(13px, 3.5vw, 22px); color:var(--gold); text-decoration:none; letter-spacing:0.5px; word-break:break-all;">zenomaster@zenogrid.co.kr</a>
       </div>
     </div>
     <p class="footer-copy">© 2026 ZENOGRID. All rights reserved.</p>
