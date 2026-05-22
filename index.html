@@ -373,8 +373,8 @@
       .values-grid { grid-template-columns: 1fr; }
 
       footer { flex-direction: column; gap: 16px; padding: 36px 24px; width: 100%; }
-      footer img { width: clamp(100px, 35vw, 180px); height: auto; }
-      footer p, footer a { font-size: clamp(12px, 3vw, 16px) !important; }
+      .footer-logo { width: clamp(100px, 35vw, 180px); height: auto !important; }
+      footer p, footer a { font-size: clamp(10px, 2.5vw, 16px) !important; white-space: nowrap; }
     }
   </style>
 </head>
@@ -455,7 +455,7 @@
       </div>
       <div>
         <p style="font-size:13px; color:rgba(255,255,255,0.3); letter-spacing:1px; margin-bottom:-4px;">대표 이메일</p>
-        <a href="mailto:zenomaster@zenogrid.co.kr" style="font-size:clamp(13px, 3.5vw, 22px); color:var(--gold); text-decoration:none; letter-spacing:0.5px; word-break:break-all;">zenomaster@zenogrid.co.kr</a>
+        <a href="mailto:zenomaster@zenogrid.co.kr" style="font-size:clamp(11px, 3vw, 22px); color:var(--gold); text-decoration:none; letter-spacing:0.3px; white-space:nowrap;">zenomaster@zenogrid.co.kr</a>
       </div>
     </div>
     <p class="footer-copy">© 2026 ZENOGRID. All rights reserved.</p>
