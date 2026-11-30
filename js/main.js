@@ -3,6 +3,24 @@
   'use strict';
   // (no-js 제거와 히어로 등장 트리거는 <head> 인라인 스크립트에서 처리)
   var mobile = window.matchMedia('(max-width: 720px)');
+  // 터치 기기(휴대폰·태블릿): 네이티브 스크롤 사용, 스크롤 연동 블러 생략 (매 프레임 블러 재계산은 모바일에서 버벅임 원인)
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var lite = touch || window.matchMedia('(max-width: 900px)').matches;
+
+  // 히어로 등장 애니메이션: 캐릭터 이미지가 디코딩된 뒤 시작 (로딩 중 애니메이션이 먼저 돌며 끊기는 현상 방지)
+  (function () {
+    var root = document.documentElement;
+    var start = function () { window.requestAnimationFrame(function () { root.classList.add('page-ready'); }); };
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.hero__char img'));
+    var waits = imgs.map(function (img) {
+      if (img.decode) return img.decode().catch(function () {});
+      return new Promise(function (r) { if (img.complete) r(); else { img.addEventListener('load', r); img.addEventListener('error', r); } });
+    });
+    var done = false;
+    var go = function () { if (!done) { done = true; start(); } };
+    Promise.all(waits).then(go);
+    setTimeout(go, 1800); // 느린 네트워크에서도 너무 오래 기다리지 않음
+  })();
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var hasIO = 'IntersectionObserver' in window;
@@ -68,13 +86,13 @@
     var fadeDistance = hero.offsetHeight * 0.72;
     var progress = Math.max(0, Math.min(1, (window.scrollY - 60) / fadeDistance));
     chars.style.opacity = (1 - progress).toFixed(3);
-    chars.style.filter = progress > 0 ? 'blur(' + (progress * 20).toFixed(2) + 'px)' : '';
+    if (!lite) chars.style.filter = progress > 0 ? 'blur(' + (progress * 20).toFixed(2) + 'px)' : '';
 
     var rect = about.getBoundingClientRect();
     var range = Math.min(vh * 0.45, Math.max(180, rect.height * 0.5));
     var vis = Math.max(0, Math.min(1, (vh - rect.top) / range, rect.bottom / range));
     aboutBg.style.setProperty('--about-bg-opacity', vis.toFixed(3));
-    aboutBg.style.setProperty('--about-bg-blur', (14 - vis * 12.5).toFixed(2) + 'px');
+    if (!lite) aboutBg.style.setProperty('--about-bg-blur', (14 - vis * 12.5).toFixed(2) + 'px');
   };
   var requestUpdate = function () {
     if (ticking) return;
@@ -87,7 +105,7 @@
 
   // 관성 스크롤 (Lenis)
   var lenis = null;
-  if (!reduceMotion.matches && window.Lenis) {
+  if (!reduceMotion.matches && !touch && window.Lenis) {
     lenis = new window.Lenis({
       lerp: 0.075,
       smoothWheel: true,

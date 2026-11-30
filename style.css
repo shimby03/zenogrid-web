@@ -505,6 +505,28 @@ a { color: inherit; text-decoration: none; }
   .section.is-section-in, .reveal.is-in { animation: none; }
 }
 
+/* ---------- 모바일·터치 경량 모션: 큰 이미지에 블러 필터 애니메이션을 걸지 않음 ---------- */
+@media (hover: none) and (pointer: coarse), (max-width: 900px) {
+  .about__bg { filter: none; }
+  .page-ready .hero__char--male { animation-name: hero-male-in-lite; }
+  .page-ready .hero__char--female { animation-name: hero-female-in-lite; }
+  .page-ready .hero__glow { animation-name: hero-glow-in-lite; }
+  .reveal.is-in { animation-name: reveal-in-lite; }
+}
+@keyframes hero-male-in-lite {
+  0% { opacity: 0; transform: translate3d(0, 80px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hero-female-in-lite {
+  0% { opacity: 0; transform: translate3d(0, 80px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hero-glow-in-lite { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-in-lite {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------- Responsive (시안은 1440 데스크톱 기준, 이하는 확인용 대응) ---------- */
 @media (max-width: 1200px) {
   .hero__stage { left: auto; right: -60px; margin-left: 0; }

@@ -15,11 +15,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="preload" as="image" href="assets/ch1.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/ch2.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <script>
     (function (d) {
       d.className = d.className.replace('no-js', 'js');
-      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('page-ready'); }); });
+      // 등장 애니메이션은 main.js가 캐릭터 이미지 디코딩 완료 후 시작. 스크립트 실패 대비 3초 뒤 강제 시작
+      setTimeout(function () { d.classList.add('page-ready'); }, 3000);
     })(document.documentElement);
   </script>
 </head>
@@ -49,8 +52,8 @@
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__glow"><img src="assets/glow.svg" alt="" /></div>
         <div class="hero__chars">
-          <div class="hero__char hero__char--male"><img src="assets/ch2.png" alt="" /></div>
-          <div class="hero__char hero__char--female"><img src="assets/ch1.png" alt="" /></div>
+          <div class="hero__char hero__char--male"><picture><source srcset="assets/ch2.webp" type="image/webp" /><img src="assets/ch2.png" alt="" width="683" height="1592" decoding="async" fetchpriority="high" /></picture></div>
+          <div class="hero__char hero__char--female"><picture><source srcset="assets/ch1.webp" type="image/webp" /><img src="assets/ch1.png" alt="" width="584" height="1543" decoding="async" fetchpriority="high" /></picture></div>
         </div>
       </div>
       <div class="hero__contrast" aria-hidden="true"></div>
@@ -67,7 +70,7 @@
     <!-- 03 / About the studio -->
     <section class="section about" id="company">
       <div class="about__bg" aria-hidden="true">
-        <img src="assets/bg04.jpg" alt="" />
+        <img src="assets/bg04.jpg" alt="" loading="lazy" decoding="async" />
         <div class="about__fade1"></div>
         <div class="about__fade2"></div>
       </div>
@@ -95,21 +98,21 @@
       <div class="hairline"></div>
       <div class="values__cards">
         <article class="vcard reveal">
-          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg05.jpg" alt="" /></div>
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg05.jpg" alt="" loading="lazy" decoding="async" /></div>
           <p class="eyebrow">01 / CONNECT</p>
           <div class="vcard__spacer"></div>
           <h3 class="vcard__title">Global<br />Connection</h3>
           <p class="vcard__text">언어와 지역을 넘어, 전 세계 플레이어들이 하나의 세계에서 만나는 경험을 설계합니다.</p>
         </article>
         <article class="vcard reveal r1">
-          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg01.jpg" alt="" /></div>
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg01.jpg" alt="" loading="lazy" decoding="async" /></div>
           <p class="eyebrow">02 / IMMERSE</p>
           <div class="vcard__spacer"></div>
           <h3 class="vcard__title">Immersive<br />World</h3>
           <p class="vcard__text">단순한 플레이를 넘어, 유저가 직접 살아가고 역사를 만들어가는 몰입형 세계를 구현합니다.</p>
         </article>
         <article class="vcard reveal r2">
-          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg02.jpg" alt="" /></div>
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg02.jpg" alt="" loading="lazy" decoding="async" /></div>
           <p class="eyebrow">03 / CREATE</p>
           <div class="vcard__spacer"></div>
           <h3 class="vcard__title">Technology<br />First</h3>
@@ -197,7 +200,7 @@
   </footer>
 
   <script src="js/lenis.min.js" defer></script>
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
 
 </body>
 </html>
