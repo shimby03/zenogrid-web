@@ -1,481 +1,203 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZENOGRID</title>
+  <meta name="description" content="제노그리드는 전 세계 플레이어가 함께 살아가는 몰입형 MMORPG 세계를 만듭니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zenogrid.co.kr/" />
+  <meta property="og:title" content="ZENOGRID — Build Worlds. Connect Players." />
+  <meta property="og:description" content="세계를 연결하는 MMORPG 개발사, 제노그리드" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
-  <link rel="shortcut icon" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
+  <title>ZENOGRID — Build Worlds. Connect Players.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --gold: #d6b36a;
-      --gold-light: #e8cc96;
-      --gold-dark: #a8854a;
-      --black: #1f1e1d;
-      --black-soft: #0a0a0a;
-      --black-card: #141414;
-      --gray: #1a1a1a;
-      --gray-mid: #2a2a2a;
-      --text-dim: #888;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--black);
-      color: #fff;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-      max-width: 100vw;
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--black); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 60px;
-      height: 72px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 100%);
-      backdrop-filter: blur(2px);
-    }
-
-    .nav-logo {
-      height: 28px;
-      opacity: 0.95;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 40px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: rgba(255,255,255,0.55);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 400;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 24px;
-      overflow: hidden;
-    }
-
-    /* 격자 배경 */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(214,179,106,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(214,179,106,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
-    }
-
-    /* 중앙 글로우 */
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(214,179,106,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-.hero-logo-wrap {
-      position: relative;
-      z-index: 1;
-      margin-bottom: 52px;
-    }
-
-    .hero-logo-wrap img {
-      width: min(780px, 70vw);
-      opacity: 0.97;
-      filter: drop-shadow(0 0 40px rgba(214,179,106,0.25));
-      animation: glow-pulse 4s ease-in-out infinite;
-    }
-
-    @keyframes glow-pulse {
-      0%, 100% { filter: drop-shadow(0 0 30px rgba(214,179,106,0.2)); }
-      50%       { filter: drop-shadow(0 0 55px rgba(214,179,106,0.4)); }
-    }
-
-    .hero-subcopy {
-      position: relative;
-      z-index: 1;
-      max-width: 640px;
-    }
-
-    .hero-subcopy .lead {
-      font-size: clamp(16px, 2vw, 19px);
-      color: var(--gold);
-      letter-spacing: 0.5px;
-      font-weight: 500;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .hero-subcopy .sub {
-      font-size: clamp(13px, 1.5vw, 15px);
-      color: rgba(255,255,255,0.5);
-      line-height: 2;
-      letter-spacing: 0.3px;
-    }
-
-    .hero-line {
-      position: relative;
-      z-index: 1;
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(180deg, rgba(214,179,106,0.7), transparent);
-      margin: 48px auto 0;
-    }
-
-    /* ── DIVIDER ── */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 60px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(214,179,106,0.3), transparent);
-    }
-
-    .divider-icon {
-      width: 6px;
-      height: 6px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
-      flex-shrink: 0;
-    }
-
-    /* ── ABOUT ── */
-    .about {
-      padding: 120px 60px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 10px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 48px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .section-label::after {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--gold-dark);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .about-headline {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 600;
-      line-height: 1.3;
-      color: #fff;
-      letter-spacing: 1px;
-    }
-
-    .about-headline span {
-      color: var(--gold);
-    }
-
-    .about-text {
-      font-size: 17px;
-      line-height: 2.2;
-      color: rgba(255,255,255,0.55);
-      font-weight: 300;
-    }
-
-    .about-text p + p {
-      margin-top: 20px;
-    }
-
-    /* ── VALUES ── */
-    .values {
-      padding: 0 60px 140px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 48px;
-    }
-
-    .value-card {
-      background: var(--black-card);
-      border: 1px solid rgba(214,179,106,0.1);
-      padding: 48px 36px;
-      position: relative;
-      transition: border-color 0.3s, background 0.3s;
-      overflow: hidden;
-    }
-
-    .value-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .value-card:hover {
-      border-color: rgba(214,179,106,0.3);
-      background: #111;
-    }
-
-    .value-card:hover::before {
-      opacity: 1;
-    }
-
-    .value-num {
-      font-family: 'Cinzel', serif;
-      font-size: 11px;
-      color: var(--gold-dark);
-      letter-spacing: 2px;
-      margin-bottom: 24px;
-    }
-
-    .value-title {
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--gold-light);
-      margin-bottom: 16px;
-      letter-spacing: 0.5px;
-    }
-
-    .value-desc {
-      font-size: 15px;
-      color: rgba(255,255,255,0.4);
-      line-height: 1.9;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid rgba(214,179,106,0.1);
-      padding: 40px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 24px;
-    }
-
-    .footer-logo {
-      width: auto;
-      height: 22px;
-      max-width: 180px;
-      object-fit: contain;
-      opacity: 0.7;
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: rgba(255,255,255,0.25);
-      letter-spacing: 1px;
-    }
-
-    /* ── FADE-IN ANIMATION ── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; }
-
-      .about { padding: 80px 24px; }
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-
-      .values { padding: 0 24px 80px; }
-      .values-grid { grid-template-columns: 1fr; }
-
-      footer { flex-direction: column; gap: 16px; padding: 36px 24px; width: 100%; }
-      .footer-logo { width: clamp(100px, 35vw, 180px); height: auto !important; }
-      footer p, footer a { font-size: clamp(10px, 2.5vw, 16px) !important; white-space: nowrap; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <script>
+    (function (d) {
+      d.className = d.className.replace('no-js', 'js');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('page-ready'); }); });
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <ul class="nav-links">
-      <li><a href="#">Contact</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#values">Values</a></li>
-    </ul>
-  </nav>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#hero" aria-label="ZENOGRID 메인으로">
+      <img src="assets/logo.png" alt="ZENOGRID" width="206" height="20" />
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="주요 메뉴">
+      <a class="is-active" href="#hero">MAIN</a>
+      <a href="#company">COMPANY</a>
+      <a href="#values">VALUES</a>
+      <a href="#business">BUSINESS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <button class="nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+      <img class="nav__icon nav__icon--menu" src="assets/menu.svg" width="24" height="24" alt="" />
+      <span class="nav__icon nav__icon--close" aria-hidden="true"></span>
+    </button>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-logo-wrap">
-      <img src="Zenogrid_CI.png" alt="ZENOGRID" />
-    </div>
-    <div class="hero-subcopy">
-      <p class="lead">MMORPG 개발사, 제노그리드<br />글로벌 서비스를 통해 전 세계 유저들이<br />연결되고 몰입되는 경험을 만듭니다.</p>
-      <p class="sub">Build Worlds. Connect Players. Define the Future.</p>
-    </div>
-    <div class="hero-line"></div>
-  </section>
-
-  <!-- DIVIDER -->
-  <div class="divider">
-    <div class="divider-icon"></div>
-  </div>
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="section-label">About Zenogrid</div>
-    <div class="about-grid">
-      <div class="fade-in">
-        <h2 class="about-headline">
-          우리는 유저들이<br />함께 만들어가는<br /><span>세계를 설계합니다.</span>
-        </h2>
-      </div>
-      <div class="fade-in">
-        <div class="about-text">
-          <p>제노그리드는 MMORPG에 특화된 게임 개발사입니다.<br />우리는 유저들이 함께 만들어가는 세계를 설계합니다.</p>
-          <p>기술과 콘텐츠를 통해<br />전 세계 플레이어들이 자연스럽게 연결되는 경험을 지향합니다.</p>
+  <main>
+    <!-- 01 / Cinematic hero -->
+    <section class="hero" id="hero">
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__glow"><img src="assets/glow.svg" alt="" /></div>
+        <div class="hero__chars">
+          <div class="hero__char hero__char--male"><img src="assets/ch2.png" alt="" /></div>
+          <div class="hero__char hero__char--female"><img src="assets/ch1.png" alt="" /></div>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero__contrast" aria-hidden="true"></div>
 
-  <!-- VALUES -->
-  <section class="values" id="values">
-    <div class="section-label">Our Values</div>
-    <div class="values-grid">
-      <div class="value-card fade-in">
-        <div class="value-num">01</div>
-        <div class="value-title">Global Connection</div>
-        <p class="value-desc">언어와 지역을 초월해 전 세계 플레이어들이 하나의 세계 안에서 연결될 수 있도록 설계합니다.</p>
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--wide reveal">BEYOND THE WORLD YOU KNOW</p>
+        <h1 class="hero__title reveal r1">Build Worlds<br />Connect Players</h1>
+        <p class="hero__lead reveal r2">세계를 연결하는<br />MMORPG 개발사, 제노그리드</p>
+        <p class="hero__body reveal r3">제노그리드는 함께하는 플레이의 가치를 믿습니다.<br /> 몰입할 수 있는 세계와 사람을 연결하는 기술을 바탕으로,<br /> 글로벌 플레이어를 위한 MMORPG 경험을 만들어갑니다.</p>
+        <p class="hero__note reveal r3">우리는 전 세계 플레이어가 함께 살아가는 세계를 만듭니다.</p>
       </div>
-      <div class="value-card fade-in">
-        <div class="value-num">02</div>
-        <div class="value-title">Immersive World</div>
-        <p class="value-desc">단순한 게임을 넘어, 유저가 직접 살아가고 역사를 만들어가는 몰입형 세계를 구현합니다.</p>
-      </div>
-      <div class="value-card fade-in">
-        <div class="value-num">03</div>
-        <div class="value-title">Technology First</div>
-        <p class="value-desc">최신 기술 스택과 탄탄한 서버 인프라를 기반으로 끊김 없는 글로벌 서비스를 제공합니다.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <img src="Zenogrid_CI.png" alt="ZENOGRID" class="footer-logo" />
-    <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
-      <div>
-        <p style="font-size:16px; color:rgba(255,255,255,0.3); letter-spacing:1px; font-weight:400;">대표이사 <span style="color:rgba(255,255,255,0.5);">박정수</span></p>
+    <!-- 03 / About the studio -->
+    <section class="section about" id="company">
+      <div class="about__bg" aria-hidden="true">
+        <img src="assets/bg04.jpg" alt="" />
+        <div class="about__fade1"></div>
+        <div class="about__fade2"></div>
       </div>
-      <div>
-        <p style="font-size:13px; color:rgba(255,255,255,0.3); letter-spacing:1px; margin-bottom:-4px;">대표 이메일</p>
-        <a href="mailto:zenomaster@zenogrid.co.kr" style="font-size:clamp(11px, 3vw, 22px); color:var(--gold); text-decoration:none; letter-spacing:0.3px; white-space:nowrap;">zenomaster@zenogrid.co.kr</a>
+      <p class="eyebrow reveal">ABOUT ZENOGRID</p>
+      <div class="about__split">
+        <h2 class="h-xl about__heading reveal">우리가 만드는 것은<br />게임, 그 이상의 세계.</h2>
+        <div class="about__copy reveal r1">
+          <p class="about__kicker">A WORLD BUILT TOGETHER.</p>
+          <div class="about__text">
+            <p>제노그리드는 MMORPG에 특화된 게임 개발사입니다.</p>
+            <p>기술과 콘텐츠를 통해 전 세계 플레이어가 자연스럽게 연결되고, 함께 역사를 만들어가는 몰입형 세계를 설계합니다.</p>
+          </div>
+          <p class="about__tagline">Build Worlds. Connect Players. Define the Future.</p>
+        </div>
       </div>
+    </section>
+
+    <!-- 04 / Our values -->
+    <section class="section values" id="values">
+      <p class="eyebrow reveal">OUR VALUES</p>
+      <div class="values__header">
+        <h2 class="h-xl values__heading reveal">하나의 세계.<br />무한한 가능성.</h2>
+        <p class="values__sub reveal r1">우리가 만드는 모든 경험의 중심에는<br /> 연결, 몰입, 그리고 기술이 있습니다.</p>
+      </div>
+      <div class="hairline"></div>
+      <div class="values__cards">
+        <article class="vcard reveal">
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg05.jpg" alt="" /></div>
+          <p class="eyebrow">01 / CONNECT</p>
+          <div class="vcard__spacer"></div>
+          <h3 class="vcard__title">Global<br />Connection</h3>
+          <p class="vcard__text">언어와 지역을 넘어, 전 세계 플레이어들이 하나의 세계에서 만나는 경험을 설계합니다.</p>
+        </article>
+        <article class="vcard reveal r1">
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg01.jpg" alt="" /></div>
+          <p class="eyebrow">02 / IMMERSE</p>
+          <div class="vcard__spacer"></div>
+          <h3 class="vcard__title">Immersive<br />World</h3>
+          <p class="vcard__text">단순한 플레이를 넘어, 유저가 직접 살아가고 역사를 만들어가는 몰입형 세계를 구현합니다.</p>
+        </article>
+        <article class="vcard reveal r2">
+          <div class="vcard__bg" aria-hidden="true"><img src="assets/bg02.jpg" alt="" /></div>
+          <p class="eyebrow">03 / CREATE</p>
+          <div class="vcard__spacer"></div>
+          <h3 class="vcard__title">Technology<br />First</h3>
+          <p class="vcard__text">최신 기술과 탄탄한 서버 인프라를 기반으로, 끊김 없는 글로벌 서비스를 지향합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 / Business and development -->
+    <section class="section business" id="business">
+      <p class="eyebrow reveal">BUSINESS &amp; DEVELOPMENT</p>
+      <div class="business__intro">
+        <h2 class="business__heading reveal">세계의 설계부터,<br />플레이어의 연결까지.</h2>
+        <p class="business__sub reveal r1">장르에 대한 집중과 장기적인 서비스 관점으로<br /> 제노그리드가 지향하는 개발 방향을 소개합니다.</p>
+      </div>
+      <div class="brows">
+        <div class="brow reveal">
+          <p class="brow__num">01</p>
+          <div class="brow__area">
+            <p class="brow__en">MMORPG DEVELOPMENT</p>
+            <h3 class="brow__ko">MMORPG 개발</h3>
+          </div>
+          <div class="brow__detail">
+            <p class="brow__title">플레이어가 함께 만드는 세계</p>
+            <p class="brow__text">세계관과 콘텐츠, 플레이어 간의 상호작용을 유기적으로 연결합니다. 함께 탐험하고 협력하며, 자신만의 이야기를 쌓아가는 게임 경험을 지향합니다.</p>
+          </div>
+        </div>
+        <div class="brow reveal">
+          <p class="brow__num">02</p>
+          <div class="brow__area">
+            <p class="brow__en">GLOBAL EXPERIENCE</p>
+            <h3 class="brow__ko">글로벌 경험 설계</h3>
+          </div>
+          <div class="brow__detail">
+            <p class="brow__title">언어와 지역을 넘어서는 연결</p>
+            <p class="brow__text">서로 다른 환경의 플레이어들이 하나의 세계에서 자연스럽게 만날 수 있도록, 글로벌 서비스 관점에서 게임의 경험과 구조를 고민합니다.</p>
+          </div>
+        </div>
+        <div class="brow reveal">
+          <p class="brow__num">03</p>
+          <div class="brow__area">
+            <p class="brow__en">TECHNOLOGY &amp; SERVICE</p>
+            <h3 class="brow__ko">기술과 서비스 기반</h3>
+          </div>
+          <div class="brow__detail">
+            <p class="brow__title">몰입을 지탱하는 안정적인 기술</p>
+            <p class="brow__text">탄탄한 서버 인프라와 기술 기반을 중요하게 생각합니다. 끊김 없는 플레이와 지속 가능한 서비스 환경을 목표로 개발의 완성도를 높여갑니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / Contact -->
+    <section class="section contact" id="contact">
+      <p class="eyebrow reveal">CONNECT WITH US</p>
+      <h2 class="contact__heading reveal">새로운 가능성을<br class="br-m" /> 함께 만듭니다.</h2>
+
+      <div class="hairline"></div>
+
+      <dl class="facts reveal">
+        <div class="facts__group">
+          <div class="fact"><dt>회사명</dt><dd>제노그리드 · ZENOGRID</dd></div>
+          <div class="fact"><dt>대표이사</dt><dd>박정수</dd></div>
+        </div>
+        <div class="facts__rule"></div>
+        <div class="fact"><dt>사업 분야</dt><dd>게임 소프트웨어 개발 · MMORPG</dd></div>
+        <div class="facts__rule"></div>
+      </dl>
+
+      <div class="contact__split">
+        <a class="contact__mail reveal" href="mailto:zenomaster@zenogrid.co.kr">zenomaster@zenogrid.co.kr</a>
+        <p class="contact__closing reveal r1">새로운 세계를 향한 가능성,<br />제노그리드와 이야기해 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="hairline"></div>
+    <div class="footer__row">
+      <img class="footer__logo" src="assets/logo.png" alt="ZENOGRID" width="200" height="19" />
+      <p class="footer__copy">© 2026 ZENOGRID. All rights reserved.</p>
+      <a class="footer__top" href="#hero">BACK TO TOP&nbsp;&nbsp;↑</a>
     </div>
-    <p class="footer-copy">© 2026 ZENOGRID. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Intersection Observer for fade-in
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, 100 * i);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  </script>
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 
 </body>
 </html>
