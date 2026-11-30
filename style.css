@@ -632,7 +632,8 @@ a { color: inherit; text-decoration: none; }
   }
   .hero__copy { gap: 18px; padding: 0 24px 64px; max-width: none; }
   .eyebrow--wide { font-size: 11px; letter-spacing: 2.2px; }
-  .hero__title { font-size: 46px; line-height: 1.08; letter-spacing: -2.3px; min-height: 0; text-shadow: 3px 3px 8px rgba(0, 0, 0, .3); }
+  /* 390 시안 46px, 그보다 좁은 화면(375 등)에서는 비율대로 줄여 2줄 유지 */
+  .hero__title { font-size: min(46px, 11.6vw); line-height: 1.08; letter-spacing: -.05em; min-height: 0; text-shadow: 3px 3px 8px rgba(0, 0, 0, .3); }
   .hero__lead { width: auto; font-size: 22px; line-height: 1.4; }
   .hero__body { width: auto; font-size: 15px; line-height: 1.75; }
   .hero__body br { display: none; }
