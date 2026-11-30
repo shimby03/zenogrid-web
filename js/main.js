@@ -54,7 +54,7 @@
   }
 
   // 스크롤에 따라 히어로 캐릭터 페이드/블러 아웃, About 배경 페이드/선명해짐
-  var hero = document.getElementById('hero');
+  var hero = document.getElementById('main');
   var chars = document.querySelector('.hero__chars');
   var about = document.getElementById('company');
   var aboutBg = document.querySelector('.about__bg');
@@ -123,7 +123,7 @@
         links.forEach(function (item) { item.classList.toggle('is-active', item === link); });
       }
       // 스크롤 후 내비가 컴팩트(72px)해지므로 그 높이 기준으로 위치 계산
-      var top = target.id === 'hero' ? 0
+      var top = target.id === 'main' ? 0
         : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - (mobile.matches ? 64 : 72)));
       if (lenis) {
         lenis.scrollTo(top, { duration: 1.15 });
