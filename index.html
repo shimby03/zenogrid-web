@@ -12,12 +12,14 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <title>ZENOGRID — Build Worlds. Connect Players.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- 글꼴 자체 호스팅: 페이지에 쓰인 글자만 담은 서브셋(4개 합계 약 100KB)을 바로 받음 -->
+  <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-700.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-sans-kr-700.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-sans-kr-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-400.woff2" crossorigin />
   <link rel="preload" as="image" href="assets/ch1.webp" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/ch2.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
   <script>
     (function (d) {
       d.className = d.className.replace('no-js', 'js');
@@ -59,11 +61,11 @@
       <div class="hero__contrast" aria-hidden="true"></div>
 
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--wide reveal">BEYOND THE WORLD YOU KNOW</p>
-        <h1 class="hero__title reveal r1">Build Worlds<br />Connect Players</h1>
-        <p class="hero__lead reveal r2">세계를 연결하는<br />MMORPG 개발사, 제노그리드</p>
-        <p class="hero__body reveal r3">제노그리드는 함께하는 플레이의 가치를 믿습니다.<br /> 몰입할 수 있는 세계와 사람을 연결하는 기술을 바탕으로,<br /> 글로벌 플레이어를 위한 MMORPG 경험을 만들어갑니다.</p>
-        <p class="hero__note reveal r3">우리는 전 세계 플레이어가 함께 살아가는 세계를 만듭니다.</p>
+        <p class="eyebrow eyebrow--wide hero-in">BEYOND THE WORLD YOU KNOW</p>
+        <h1 class="hero__title hero-in d1">Build Worlds<br />Connect Players</h1>
+        <p class="hero__lead hero-in d2">세계를 연결하는<br />MMORPG 개발사, 제노그리드</p>
+        <p class="hero__body hero-in d3">제노그리드는 함께하는 플레이의 가치를 믿습니다.<br /> 몰입할 수 있는 세계와 사람을 연결하는 기술을 바탕으로,<br /> 글로벌 플레이어를 위한 MMORPG 경험을 만들어갑니다.</p>
+        <p class="hero__note hero-in d4">우리는 전 세계 플레이어가 함께 살아가는 세계를 만듭니다.</p>
       </div>
     </section>
 
